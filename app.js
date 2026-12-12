@@ -1,5 +1,5 @@
 import { auth, db, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut, doc, getDoc, setDoc, serverTimestamp } from './firebase-init.js';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const KEY='forge2_personal_v1', today=()=>new Date().toISOString().slice(0,10);
 const defaultPlan=['Push','Pull','Piernas','Descanso','Torso','Piernas','Descanso'];
 const defaultData={sessions:[],routines:[],plan:defaultPlan,foods:{},targets:{calories:2500,protein:150,carbs:300,fat:70},body:[]};
