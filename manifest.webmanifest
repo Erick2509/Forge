@@ -1,0 +1,25 @@
+{
+  "name": "FORGE 2.0 — Hypertrophy OS",
+  "short_name": "FORGE 2.0",
+  "description": "Asistente personal de hipertrofia, entrenamiento y nutrición.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101713",
+  "theme_color": "#101713",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

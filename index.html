@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="description" content="FORGE 2.0 — tu asistente personal de hipertrofia">
+<title>FORGE 2.0 — Hypertrophy OS</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="authGate" class="auth-gate">
+ <div class="auth-card">
+  <div class="auth-brand"><span class="mark">F</span><div><b>FORGE 2.0</b><small>HYPERTROPHY OS</small></div></div>
+  <div class="kicker mt-4">TU ESPACIO PERSONAL</div><h1>Entrena.<br><em>Registra. Crece.</em></h1>
+  <p class="auth-copy">Inicia sesión con tu número de celular. Tus rutinas y progresos se sincronizarán en tu cuenta.</p>
+  <div id="phoneStep">
+   <label class="form-label" for="phoneNumber">Número de celular</label>
+   <div class="phone-entry"><input id="phoneNumber" class="form-control" type="tel" autocomplete="tel" placeholder="+51987654321" value="+51"></div>
+   <small class="auth-help">Incluye el código de país. Ejemplo Perú: 51 + número celular.</small>
+   <div id="recaptcha-container"></div>
+   <button id="sendCode" class="btn btn-lime w-100 mt-3">Enviar código SMS →</button>
+  </div>
+  <div id="codeStep" hidden>
+   <label class="form-label" for="smsCode">Código de verificación</label>
+   <input id="smsCode" class="form-control code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+   <button id="verifyCode" class="btn btn-lime w-100 mt-3">Verificar e ingresar</button>
+   <button id="changePhone" class="link-btn w-100 mt-2">Cambiar número</button>
+  </div>
+  <p id="authMessage" class="auth-message" role="status">La primera vez recibirás un SMS de verificación.</p>
+  <div class="auth-foot"><icon name="shield-check" size="xs"/> Acceso privado y sincronización segura con Firebase.</div>
+ </div>
+</div>
+<div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="mark">F</span><span>FORGE<small>HYPERTROPHY OS</small></span></a>
+ <div class="side-label">ENTRENAMIENTO</div>
+ <button class="nav-item active" data-page="dashboard">▦ <span>Resumen</span></button>
+ <button class="nav-item" data-page="session">＋ <span>Entrenar</span></button>
+ <button class="nav-item" data-page="planner">▦ <span>Planificador</span></button>
+ <button class="nav-item" data-page="library">◈ <span>Ejercicios</span></button>
+ <div class="side-label mt-4">SEGUIMIENTO</div>
+ <button class="nav-item" data-page="progress">↗ <span>Progreso</span></button>
+ <button class="nav-item" data-page="nutrition">◎ <span>Nutrición</span></button>
+ <div class="side-note mt-auto"><b>Un kilo a la vez.</b><p>Entrena con intención, registra con precisión y recupera con disciplina.</p></div>
+ <small class="version">FORGE 2.0 · PERSONAL EDITION</small>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="mobile-brand"><span class="mark">F</span> FORGE 2.0</div><div id="dateLabel" class="date-label"></div><div class="top-right"><span class="live-dot"></span><span class="d-none d-sm-inline">Guardado en este dispositivo</span><button class="profile" id="profileButton" title="Cerrar sesión">G</button></div></header>
+ <section class="page active" id="page-dashboard">
+  <div class="hero"><div><div class="kicker">TU PANEL DE CONTROL</div><h1>Construye músculo.<br><em>Registra progreso.</em></h1><p class="muted">La mejora empieza cuando puedes medirla.</p></div><button class="btn btn-lime" data-open="session">＋ Iniciar entrenamiento</button></div>
+  <div class="metrics">
+   <div class="metric"><label>SESIONES</label><strong id="mSessions">0</strong><small>Entrenamientos guardados</small><span class="metric-icon">▣</span></div>
+   <div class="metric"><label>VOLUMEN TOTAL</label><strong><span id="mVolume">0</span><i> kg</i></strong><small>Repeticiones × peso</small><span class="metric-icon">▤</span></div>
+   <div class="metric"><label>RÉCORD PERSONAL</label><strong><span id="mPR">—</span><i id="mPRUnit"></i></strong><small id="mPRName">Registra tu primera serie</small><span class="metric-icon">↗</span></div>
+   <div class="metric"><label>PESO CORPORAL</label><strong><span id="mBody">—</span><i id="mBodyUnit"></i></strong><small>Último registro</small><span class="metric-icon">◎</span></div>
+  </div>
+  <div class="dash-grid">
+   <div class="panel"><div class="panel-title"><div><div class="kicker">ACTIVIDAD RECIENTE</div><h2>Últimas sesiones</h2></div><button class="link-btn" data-open="progress">Ver historial →</button></div><div id="recentSessions" class="list-area empty">Todavía no hay sesiones. Registra tu primer entrenamiento.</div></div>
+   <div class="panel focus"><div class="kicker">ENFOQUE DE HIPERTROFIA</div><h2>Progresión<br><em>con criterio.</em></h2><p>Completa el rango de repeticiones con técnica consistente. Cuando alcances el máximo en todas las series, considera subir ligeramente la carga.</p><div class="focus-line"><b>01</b> Controla las series efectivas</div><div class="focus-line"><b>02</b> Progresa gradualmente</div><div class="focus-line"><b>03</b> Recupera y repite</div></div>
+  </div>
+  <div class="panel mt-3"><div class="panel-title"><div><div class="kicker">TU SEMANA</div><h2>Plan de entrenamiento</h2></div><button class="link-btn" data-open="planner">Editar semana →</button></div><div id="weekPreview" class="week-preview"></div></div>
+ </section>
+
+ <section class="page" id="page-session">
+  <div class="page-head"><div class="kicker">BITÁCORA DE FUERZA</div><h1>Tu próxima <em>sesión.</em></h1><p class="muted">Registra cada serie para construir un historial fiable.</p></div>
+  <div class="panel session-panel">
+   <div class="row g-3 mb-4"><div class="col-md-6"><label class="form-label">Nombre del entrenamiento</label><input id="workoutName" class="form-control" placeholder="Ej. Pecho y tríceps"></div><div class="col-md-6"><label class="form-label">Fecha</label><input id="workoutDate" type="date" class="form-control"></div></div>
+   <div class="panel-title"><div><div class="kicker">EJERCICIOS DE HOY</div><h2>Series y cargas</h2></div><button class="btn btn-outline-lime" id="addExercise">＋ Añadir ejercicio</button></div>
+   <div id="workoutExercises"></div><div id="progressionHints" class="progression-hints"></div>
+   <div class="session-footer"><div><small>VOLUMEN DE SESIÓN</small><strong id="sessionVolume">0 kg</strong></div><button class="btn btn-lime btn-lg" id="saveWorkout">Guardar sesión →</button></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-planner">
+  <div class="page-head"><div class="kicker">ORGANIZA TU SEMANA</div><h1>Planificador <em>semanal.</em></h1><p class="muted">Asigna rutinas a tus días y mantén una estructura sostenible.</p></div>
+  <div class="panel"><div class="panel-title"><div><div class="kicker">MICROCICLO</div><h2>Tu semana de entrenamiento</h2></div><button class="btn btn-outline-lime" id="savePlan">Guardar semana</button></div><div id="plannerDays" class="planner-days"></div></div>
+  <div class="panel mt-3"><div class="kicker">PLANTILLAS</div><h2>Rutinas guardadas</h2><div id="plannerRoutines" class="routine-chips"></div><p class="hint mt-2">Crea una rutina desde la biblioteca o guarda los ejercicios de una sesión.</p></div>
+ </section>
+
+ <section class="page" id="page-library">
+  <div class="page-head"><div class="kicker">CATÁLOGO DE MOVIMIENTOS</div><h1>Biblioteca de <em>ejercicios.</em></h1><p class="muted">Busca movimientos por músculo y añádelos a tu entrenamiento.</p></div>
+  <div class="panel"><div class="library-tools"><input id="exerciseSearch" class="form-control" placeholder="Buscar ejercicio o músculo…"><select id="muscleFilter" class="form-select"><option value="">Todos los músculos</option><option>Pecho</option><option>Espalda</option><option>Hombros</option><option>Bíceps</option><option>Tríceps</option><option>Cuádriceps</option><option>Femoral</option><option>Glúteos</option><option>Pantorrillas</option><option>Abdomen</option></select></div><div id="libraryGrid" class="library-grid"></div></div>
+ </section>
+
+ <section class="page" id="page-progress">
+  <div class="page-head"><div class="kicker">DATOS QUE TE HACEN MEJOR</div><h1>Tu <em>progreso.</em></h1><p class="muted">Analiza tus cargas, volumen y constancia.</p></div>
+  <div class="metrics compact"><div class="metric"><label>SESIONES ESTE MES</label><strong id="pMonth">0</strong></div><div class="metric"><label>VOLUMEN ESTA SEMANA</label><strong><span id="pWeek">0</span><i> kg</i></strong></div><div class="metric"><label>EJERCICIOS REGISTRADOS</label><strong id="pExercises">0</strong></div></div>
+  <div class="panel mt-3"><div class="panel-title"><div><div class="kicker">EVOLUCIÓN DE CARGA</div><h2>Mejor peso por ejercicio</h2></div><select id="chartExercise" class="form-select chart-select"><option value="">Selecciona ejercicio</option></select></div><div class="chart-wrap"><canvas id="progressChart" height="110"></canvas><div id="chartEmpty" class="empty chart-empty">Selecciona un ejercicio con registros para ver su evolución.</div></div></div>
+  <div class="panel mt-3"><div class="panel-title"><div><div class="kicker">VOLUMEN POR MÚSCULO</div><h2>Distribución de trabajo</h2></div></div><div id="muscleVolume" class="muscle-bars"></div></div>
+  <div class="panel mt-3"><div class="panel-title"><div><div class="kicker">HISTORIAL</div><h2>Sesiones registradas</h2></div><span class="pill" id="historyCount">0 sesiones</span></div><div id="historyList" class="list-area"></div></div>
+ </section>
+
+ <section class="page" id="page-nutrition">
+  <div class="page-head"><div class="kicker">COMBUSTIBLE PARA CRECER</div><h1>Nutrición <em>diaria.</em></h1><p class="muted">Lleva un control orientativo de tus calorías y macronutrientes.</p></div>
+  <div class="nutrition-grid">
+   <div class="panel nutrition-main"><div class="panel-title"><div><div class="kicker">OBJETIVOS DEL DÍA</div><h2>Tu objetivo nutricional</h2></div><button class="link-btn" id="editTargets">Editar objetivos</button></div><div class="calorie-box"><div><small>CALORÍAS REGISTRADAS</small><strong id="caloriesNow">0</strong><span id="calorieTarget">/ 2500 kcal</span></div><div class="calorie-ring" id="calorieRing"><span id="caloriePct">0%</span></div></div><div id="macroBars" class="macro-bars"></div></div>
+   <div class="panel"><div class="kicker">AÑADIR ALIMENTOS</div><h2>Registro rápido</h2><div class="food-form"><label class="form-label">Alimento / comida</label><input id="foodName" class="form-control" placeholder="Ej. Pechuga de pollo"><div class="row g-2"><div class="col-6"><label class="form-label">Calorías</label><input id="foodCalories" class="form-control" type="number" min="0" placeholder="165"></div><div class="col-6"><label class="form-label">Proteína (g)</label><input id="foodProtein" class="form-control" type="number" min="0" placeholder="31"></div><div class="col-6"><label class="form-label">Carbohidratos (g)</label><input id="foodCarbs" class="form-control" type="number" min="0" placeholder="0"></div><div class="col-6"><label class="form-label">Grasas (g)</label><input id="foodFat" class="form-control" type="number" min="0" placeholder="3.6"></div></div><button class="btn btn-lime w-100 mt-3" id="addFood">＋ Añadir comida</button></div></div>
+  </div>
+  <div class="panel mt-3"><div class="panel-title"><div><div class="kicker">HOY</div><h2>Lo que has consumido</h2></div><button class="link-btn" id="clearFood">Limpiar día</button></div><div id="foodList" class="list-area empty">Todavía no has registrado alimentos.</div></div>
+  <p class="hint mt-3">Las metas nutricionales son orientativas. Ajusta calorías y proteína a tus necesidades, evolución y recomendaciones profesionales.</p>
+ </section>
+</main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>▦</span>Inicio</button><button data-page="session"><span>＋</span>Entrenar</button><button data-page="planner"><span>▦</span>Plan</button><button data-page="progress"><span>↗</span>Progreso</button><button data-page="nutrition"><span>◎</span>Comida</button></nav>
+
+<div class="timer-fab" id="timerFab"><button id="timerToggle" title="Temporizador">◷</button></div>
+<div class="modal fade" id="timerModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content timer-modal"><div class="modal-header"><div><div class="kicker">DESCANSO ENTRE SERIES</div><h5>Temporizador</h5></div><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body text-center"><div class="timer-display" id="timerDisplay">01:30</div><div class="timer-presets"><button data-seconds="60">60 s</button><button class="selected" data-seconds="90">90 s</button><button data-seconds="120">120 s</button><button data-seconds="180">180 s</button></div><div class="d-flex justify-content-center gap-2 mt-4"><button class="btn btn-outline-lime" id="timerReset">Reiniciar</button><button class="btn btn-lime px-4" id="timerStart">Iniciar</button></div></div></div></div></div>
+<div class="modal fade" id="targetModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5>Objetivos diarios</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Calorías (kcal)</label><input id="targetCalories" class="form-control mb-3" type="number"><label class="form-label">Proteína (g)</label><input id="targetProtein" class="form-control mb-3" type="number"><label class="form-label">Carbohidratos (g)</label><input id="targetCarbs" class="form-control mb-3" type="number"><label class="form-label">Grasas (g)</label><input id="targetFat" class="form-control" type="number"></div><div class="modal-footer"><button class="btn btn-lime" id="saveTargets">Guardar objetivos</button></div></div></div></div>
+<div class="modal fade" id="bodyModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5>Registrar peso corporal</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label">Peso (kg)</label><input id="bodyWeight" type="number" step=".1" class="form-control" placeholder="Ej. 72.5"></div><div class="modal-footer"><button class="btn btn-lime" id="saveBody">Guardar peso</button></div></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast text-bg-dark border-0"><div class="d-flex"><div id="toastText" class="toast-body"></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script><script type="module" src="app.js"></script>
+</body></html>
